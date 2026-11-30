@@ -9,10 +9,12 @@
 // import Teacher from "./pages/Teacher"
 // import AddStudent from "./components/AddStudent"
 
-import AddStudent from "./components/AddStudent";
+import Home from "./pages/Home"
+
+// import AddStudent from "./components/AddStudent";
 // import Navbar from "./components/Navbar";
-import  { UserProvider } from "./context/UserContext"
-import Dashboard from "./pages/Dashboard";
+// import  { UserProvider } from "./context/UserContext"
+// import Dashboard from "./pages/Dashboard";
 // import Teacher from "./pages/Teacher";
 
 
@@ -290,11 +292,14 @@ const App = () => {
         <Teacher />
       </UserContext.Provider> */}
 
-
+{/* 
      <UserProvider>
       <AddStudent />
       <Dashboard />
-     </UserProvider>
+     </UserProvider> */}
+
+
+<Home />
 
 
     </div>

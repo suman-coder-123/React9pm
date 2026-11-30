@@ -109,3 +109,10 @@ how to create context
 2. Provide data using context Provider 
 3. Access data using useContext
 
+
+
+
+data => product.js => product info 
+productcard => component 
+home => page => productcard call 
+
