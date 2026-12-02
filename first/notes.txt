@@ -112,7 +112,22 @@ how to create context
 
 
 
+useParams => to naviagte the pages with the particular parameter => nested routing 
+
+
+
 data => product.js => product info 
 productcard => component 
 home => page => productcard call 
+
+
+
+
+
+
+
+
+
+
+
 

@@ -67,6 +67,7 @@ const products = [
     price: 999,
     oldPrice: 1599,
     image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",
+   
     hoverImage: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500",
     rating: 4.1,
     description: "Modern sunglasses with UV protection."

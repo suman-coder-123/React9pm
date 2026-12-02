@@ -9,7 +9,9 @@
 // import Teacher from "./pages/Teacher"
 // import AddStudent from "./components/AddStudent"
 
+import { Route, Routes } from "react-router-dom"
 import Home from "./pages/Home"
+import ProductDetails from "./pages/ProductDetails"
 
 // import AddStudent from "./components/AddStudent";
 // import Navbar from "./components/Navbar";
@@ -298,8 +300,12 @@ const App = () => {
       <Dashboard />
      </UserProvider> */}
 
+<Routes>
+  <Route  path="/" element={<Home />}/>
+  <Route path="/product/:id" element={<ProductDetails />}/>
+</Routes>
 
-<Home />
+
 
 
     </div>

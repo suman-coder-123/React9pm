@@ -25,10 +25,8 @@
 // }
 
 // export default Home
-
-
+import { Link } from "react-router-dom"
 import Navbar from "../components/Navbar"
-import ProductCard from "../components/ProductCard"
 import products from "../data/Product"
 
 const Home = () => {
@@ -39,12 +37,20 @@ const Home = () => {
 
       <h2>Our Products </h2>
 
-      <div>
-        {products.map((item) => (
-          <ProductCard 
-          key={item.id}
-          product={item}
-          />
+      <div> 
+        {products.map((product) => (
+          <Link to={`/product/${product.id}`}
+          key={product.id}
+          >
+            <div>
+              <img src={product.image} alt={product.name} />
+              <p>{product.category}</p>
+              <h3>{product.name}</h3>
+              <p>{product.rating}</p>
+              <h2>$ {product.price}</h2>
+              <button>view details </button>
+            </div>
+          </Link>
         ))}
       </div>
     </div>
