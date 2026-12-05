@@ -286,6 +286,13 @@ const App = () => {
 
   // const user = "suman";
 
+// const price = [ 2000 , 100 , 300 , 4000 ,340];
+// price.sort((a , b) => a-b);
+// console.log(price);
+
+
+// price.sort((a ,b) => b-a);
+// console.log(price);
    
   return (
     <div>
@@ -313,3 +320,7 @@ const App = () => {
 }
 
 export default App
+
+
+
+

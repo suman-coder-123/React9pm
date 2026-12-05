@@ -48,12 +48,30 @@ const Home = () => {
 
 
   const [ Selected , setSelected] = useState("All");
+  const [ sortOrder , setSortOrder] = useState("default");
+  const [ search , setSearch ] = useState("");
+
+
+
 
   const filteredProduct = Selected === "All" ? products : products.filter((product) => {
     return product.category === Selected
   });
 
+  const searchProduct = filteredProduct.filter((product) => {
+    return product.name.toLowerCase().includes(search.toLowerCase());
+  });
 
+
+  const sortedProduct = [...searchProduct].sort((a, b) => { 
+    if (sortOrder === "lowtohigh") {
+      return a.price - b.price;
+    }
+    if (sortOrder === "hightolow") {
+      return b.price - a.price;
+    }
+    return 0;
+  });
 
   return (
     <div>
@@ -68,18 +86,27 @@ const Home = () => {
       <button onClick={() => handleFilter("Accessories")}>Accessories</button> */}
 
 
+      <input type="search" placeholder="search product ..." value={search} onChange={(e) => setSearch(e.target.value)} />
+
       <button onClick={() => setSelected("All")}>All</button>
       <button onClick={() => setSelected("Electronics")}>Electronics</button>
       <button onClick={() => setSelected("Fashion")}>Fashion</button>
       <button onClick={() => setSelected("Accessories")}>Accessories</button>
 
-
       <hr />
       <h3>Selected Category : {setSelected || "All"}</h3>
 
+      <hr />
+
+      <select value={sortOrder} onChange={(e) => setSortOrder(e.target.value)}>
+        <option value="default">Default Sorting</option>
+        <option value="lowtohigh">Low to High</option>
+        <option value="hightolow">High to Low</option>
+      </select>
+
 
       <div className="flex justify-between gap-4 flex-wrap "> 
-        {filteredProduct.map((product) => (
+        {sortedProduct.map((product) => (
           <Link to={`/product/${product.id}`}
           key={product.id}
           >
